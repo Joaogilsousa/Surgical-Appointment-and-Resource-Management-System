@@ -1,0 +1,53 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant "Routing" as Routing
+participant "StaffController" as Controller
+participant "StaffService" as Service
+participant "StaffMapper" as Mapper
+participant "StaffRepository" as Repository
+participant "UnitOfWork" as UnitOfWork
+
+
+activate Routing
+
+Routing -> Controller: RegisterStaff(CreateStaffDTO)
+activate Controller
+
+Controller -> Service: RegisterStaff(CreateStaffDTO)
+activate Service
+
+Service -> Mapper: ToEntity(CreateStaffDTO)
+activate Mapper
+
+Mapper --> Service: Staff
+deactivate Mapper
+
+Service -> Repository: AddAsync(Staff)
+activate Repository
+
+Repository --> Service: Staff
+deactivate Repository
+
+Service -> Mapper: ToDTO(Staff)
+activate Mapper
+
+Mapper --> Service: StaffDTO
+deactivate Mapper
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+UnitOfWork --> Service:
+deactivate UnitOfWork
+
+Service --> Controller: StaffDTO
+deactivate Service
+
+Controller --> Routing: StaffDTO
+deactivate Controller
+
+
+@enduml

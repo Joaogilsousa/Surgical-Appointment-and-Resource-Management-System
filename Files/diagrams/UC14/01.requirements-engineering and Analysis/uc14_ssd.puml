@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - Edit staff member
+
+autonumber
+
+actor "Admin" as User
+participant ":System" as System
+
+activate User
+
+      
+    User -> System : Asks to update staff member 
+    activate System
+
+    System --> User : Shows editable fields 
+    deactivate System
+
+    User -> System: Updates fields
+    activate System
+
+    System --> User: Display operation sucess
+    deactivate System
+
+
+@enduml

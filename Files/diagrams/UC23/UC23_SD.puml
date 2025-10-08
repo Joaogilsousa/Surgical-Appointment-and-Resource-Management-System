@@ -1,0 +1,41 @@
+﻿@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant "Routing" as Routing
+participant "OperationTypeController" as Controller
+participant "OperationTypeService" as Service
+participant "OperationTypeMapper" as Mapper
+participant "OperationTypeRepository" as Repository
+participant "UnitOfWork" as UnitOfWork
+
+activate Routing
+
+Routing -> Controller: GetOperationTypes()
+activate Controller
+
+Controller -> Service: GetOperationTypes()
+activate Service
+
+Service -> Repository: GetAllAsync()
+activate Repository
+
+Repository --> Service: OperationTypes
+deactivate Repository
+
+loop through all OperationTypes
+    Service -> Mapper: ToDto(OperationType)
+    activate Mapper
+    Mapper --> Service: OperationTypeDTO
+    deactivate Mapper
+    
+end
+
+Service --> Controller: OperationTypeDTOs
+deactivate Service
+
+Controller --> Routing: OperationTypeDTOs
+deactivate Controller
+
+@enduml

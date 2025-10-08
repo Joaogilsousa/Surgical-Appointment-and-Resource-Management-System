@@ -1,0 +1,36 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <form (ngSubmit)="registerUser()" [formGroup]="userForm" class="h-[80%] my-auto card shadow-lg bg-base-200 space-y-4">
+    <div class="card-body flex flex-col justify-start">
+      <h2 class="card-title text-2xl font-semibold mb-4">Register as a User</h2>
+
+      <label class="flex flex-col">
+        <span>Name</span>
+        <input formControlName="name" type="text" class="input input-bordered" placeholder="Enter Name" required/>
+      </label>
+
+      <label class="flex flex-col">
+        <span>Email</span>
+        <input formControlName="email" type="email" class="input input-bordered" placeholder="Enter Email" required/>
+      </label>
+
+      <div class="card-actions flex flex-row justify-center mt-2">
+        <button type="submit" class="btn btn-ghost rounded-md bg-blue-500 text-white rounded hover:bg-blue-600">Register User</button>
+      </div>
+    </div>
+  </form>
+
+  <div *ngIf="isFormInvalid" role="alert" class="alert alert-error mt-4">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="h-6 w-6 shrink-0 stroke-current"
+      fill="none"
+      viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span>Please fill in all the fields!</span>
+  </div>
+</div>

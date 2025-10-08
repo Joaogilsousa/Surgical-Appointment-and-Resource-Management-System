@@ -1,0 +1,29 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - List staff member per attribute
+
+autonumber
+
+actor "Admin" as User
+participant ":System" as System
+
+activate User
+
+
+    User -> System : Asks to list staff member 
+    activate System
+
+    System --> User : Shows all 3 possible fields to search  
+    deactivate System
+
+    User -> System: Types desired attribute
+    activate System
+
+    System --> User: Display operation sucess and lists staff members
+    deactivate System
+
+
+@enduml

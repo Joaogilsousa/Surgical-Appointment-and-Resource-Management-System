@@ -1,0 +1,42 @@
+@startuml
+'autonumber
+
+participant "Routing" as Routing
+participant "StaffController" as Controller
+participant "StaffService" as Service
+participant "StaffRepository" as Repository
+participant "UnitOfWork" as UnitOfWork
+
+activate Routing
+
+Routing -> Controller: DeleteStaff(string licenseNumber)
+activate Controller
+
+Controller -> Service: DeleteStaffAsync(string licenseNumber))
+activate Service
+
+Service -> Repository: GetByIDAsync(string id)
+activate Repository
+
+Repository --> Service: Staff
+deactivate Repository
+
+Service -> Staff: remove()
+activate Staff
+
+Staff --> Service: 
+deactivate Staff
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+UnitOfWork --> Service: void
+deactivate UnitOfWork
+
+Service --> Controller: bool (true)
+deactivate Service
+
+Controller --> Routing: Response (success)
+deactivate Controller
+
+@enduml

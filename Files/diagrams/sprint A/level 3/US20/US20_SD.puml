@@ -1,0 +1,54 @@
+﻿@startuml
+'autonumber
+
+participant "Routing" as Routing
+participant "OperationTypeController" as Controller
+participant "OperationTypeService" as Service
+participant "OperationTypeMapper" as Mapper
+participant "OperationTypeRepository" as Repository
+participant "UnitOfWork" as UnitOfWork
+
+activate Routing
+
+Routing -> Controller: CreateOperationType(CreateOperationTypeDTO)
+activate Controller
+
+Controller -> Service: CreateOperationType(CreateOperationTypeDTO)
+activate Service
+
+Service -> Repository: GetByNameAsync(createOperationTypeDto.OperationName)
+activate Repository
+
+Repository --> Service: OperationType?
+deactivate Repository
+
+Service -> Mapper: toEntity(CreateOperationTypeDTO)
+activate Mapper
+
+Mapper --> Service: OperationType
+deactivate Mapper
+
+Service -> Repository: AddAsync(OperationType)
+activate Repository
+
+Repository --> Service: OperationType
+deactivate Repository
+
+Service -> Mapper: ToDto(OperationType)
+activate Mapper
+
+Mapper --> Service: OperationTypeDTO
+deactivate Mapper
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+
+
+Service --> Controller: OperationTypeDTO
+deactivate Service
+
+Controller --> Routing: OperationTypeDTO
+deactivate Controller
+
+@enduml

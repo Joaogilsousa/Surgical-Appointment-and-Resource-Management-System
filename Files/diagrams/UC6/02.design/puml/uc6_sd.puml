@@ -1,0 +1,37 @@
+﻿@startuml
+' Define participants
+participant "BackofficeUser" as User
+participant "LoginController" as Controller
+participant "GoogleAuthenticationService" as AuthService
+participant "ClaimsIdentity" as ClaimsIdentity
+participant "HttpContext" as HttpContext
+
+' User initiates login
+User -> Controller: Login()
+
+' Controller calls AuthenticationService
+activate Controller
+Controller -> AuthService: AuthenticateUser(credentials)
+activate AuthService
+
+' AuthenticationService creates claims
+AuthService -> ClaimsIdentity: CreateClaims(user)
+activate ClaimsIdentity
+ClaimsIdentity --> AuthService: ClaimsIdentity
+deactivate ClaimsIdentity
+
+' AuthenticationService returns result to Controller
+AuthService --> Controller: AuthenticationResult
+deactivate AuthService
+
+' Controller signs in user
+Controller -> HttpContext: SignInAsync(ClaimsIdentity)
+activate HttpContext
+HttpContext --> Controller: void
+deactivate HttpContext
+
+' Controller returns response to User
+Controller --> User: Redirect()
+deactivate Controller
+
+@enduml

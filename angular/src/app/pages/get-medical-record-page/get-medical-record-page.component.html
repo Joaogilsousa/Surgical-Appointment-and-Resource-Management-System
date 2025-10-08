@@ -1,0 +1,59 @@
+<div *ngIf="record" class="mt-5 p-6">
+  <!-- Search Bar -->
+  <div class="mb-6">
+    <label class="input input-bordered flex items-center gap-2">
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Search for entries..."
+        class="grow"
+      />
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="h-4 w-4 opacity-70">
+        <path fill-rule="evenodd"
+              d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+              clip-rule="evenodd" />
+      </svg>
+    </label>
+  </div>
+
+
+  <!-- Medical Records Table -->
+  <table class="table-auto w-full text-white border-collapse">
+    <thead>
+    <tr class="border-b-2 border-white">
+      <th class="px-4 py-2 text-left">Category</th>
+      <th class="px-4 py-2 text-left">Name</th>
+      <th class="px-4 py-2 text-left">Description</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngIf="record?.allergies?.length === 0 && record?.conditions?.length === 0 && record?.oldEntries?.length === 0">
+      <td colspan="3" class="px-4 py-2 text-center italic">No records found.</td>
+    </tr>
+
+    <!-- Allergies -->
+    <tr *ngFor="let allergy of filteredRecords(record?.allergies || [], searchQuery)">
+      <td class="px-4 py-2">Allergy</td>
+      <td class="px-4 py-2 font-medium">{{ allergy.name }}</td>
+      <td class="px-4 py-2 italic">{{ allergy.description }}</td>
+    </tr>
+
+    <!-- Medical Conditions -->
+    <tr *ngFor="let condition of filteredRecords(record?.conditions || [], searchQuery)">
+      <td class="px-4 py-2">Condition</td>
+      <td class="px-4 py-2 font-medium">{{ condition.name }}</td>
+      <td class="px-4 py-2 italic">{{ condition.description }}</td>
+    </tr>
+
+    <!-- Old Entries -->
+    <tr *ngFor="let entry of filteredRecords(record?.oldEntries || [], searchQuery)">
+      <td class="px-4 py-2">Old Entry ({{ entry.type }})</td>
+      <td class="px-4 py-2 font-medium">{{ entry.name }}</td>
+      <td class="px-4 py-2 italic">{{ entry.description }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Download Button -->
+  <button class="btn btn-primary mt-6" (click)="downloadRecord()">Download Medical Record</button>
+</div>

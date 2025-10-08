@@ -1,0 +1,23 @@
+﻿@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant User as "User"
+participant HTML as "HTML+CSS+JS"
+participant Component as "Component"
+participant Service as "Service"
+
+User -> HTML: click
+activate HTML
+HTML -> Component: onClick()
+activate Component
+Component -> Service: RemoveSelected()
+activate Service
+Service -->  Component: Response
+deactivate Service
+Component --> HTML: Response
+deactivate Component
+HTML --> User: Response
+deactivate HTML
+@endumlng serve

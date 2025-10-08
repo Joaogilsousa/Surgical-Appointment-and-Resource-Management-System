@@ -1,0 +1,44 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+    <form (ngSubmit)="createAllergy()" [formGroup]="allergyForm" class="card shadow-lg bg-base-200 space-y-4">
+        <div class="card-body flex flex-col justify-start">
+            <h2 class="card-title text-2xl font-semibold mb-4">Register New Allergy</h2>
+
+            <!-- Allergy Name -->
+            <label class="flex flex-col">
+                <span>Allergy Name</span>
+                <input formControlName="name" type="text" class="input input-bordered" placeholder="Enter Allergy Name" name="allergyName" required />
+                <div *ngIf="allergyForm.get('name')?.touched && getFieldError('name')" class="text-error text-sm">
+                    {{ getFieldError('name') }}
+                </div>
+            </label>
+
+            <!-- Allergy Description -->
+            <label class="flex flex-col">
+                <span>Description</span>
+                <textarea formControlName="description" class="textarea textarea-bordered" placeholder="Enter Description" name="description" required></textarea>
+                <div *ngIf="allergyForm.get('description')?.touched && getFieldError('description')" class="text-error text-sm">
+                    {{ getFieldError('description') }}
+                </div>
+            </label>
+
+            <!-- Submit -->
+            <div class="card-actions mt-4">
+                <button type="submit" class="btn btn-primary w-full">Register Allergy</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Registered Allergies -->
+    <div class="mt-8">
+        <h2 class="text-2xl font-bold">Registered Allergies</h2>
+        <ul *ngIf="registeredAllergies.length > 0; else noAllergies">
+            <li *ngFor="let allergy of registeredAllergies" class="p-4 border rounded-md my-2">
+                <h3 class="font-semibold">{{ allergy.name }}</h3>
+                <p>{{ allergy.description }}</p>
+            </li>
+        </ul>
+        <ng-template #noAllergies>
+            <p>No Allergies have been registered yet.</p>
+        </ng-template>
+    </div>
+</div>

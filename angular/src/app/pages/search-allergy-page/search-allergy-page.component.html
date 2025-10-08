@@ -1,0 +1,71 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <!-- Search Bar -->
+  <label class="input input-bordered flex items-center gap-2" [ngClass]="isFetching ? 'disabled' : ''">
+    @if (isFetching) {
+      <span class="loading loading-spinner text-primary"></span>
+    }
+    <input (input)="search()" [formControl]="searchTextControl" type="text" class="grow"
+           placeholder="Search Allergies"/>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="h-4 w-4 opacity-70">
+      <path fill-rule="evenodd"
+            d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+            clip-rule="evenodd"/>
+    </svg>
+  </label>
+
+  <!-- Allergy Table -->
+  <div class="mt-5 w-full h-full flex flex-row justify-center align-middle">
+    <div class="overflow-y-auto w-full">
+      <table class="table table-lg w-full" (click)="$event.stopPropagation()">
+        <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (allergy of allergies; track allergy) {
+            <tr (click)="selectAllergy(allergy); $event.stopPropagation()"
+                class="cursor-pointer hover:bg-blue-800/70"
+                [ngClass]="{'bg-blue-950': selectedAllergy === allergy}">
+              <td>{{ allergy.name }}</td>
+              <td>{{ allergy.description }}</td>
+              <td>
+
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <!-- Edit Button -->
+
+      <div class="mt-4 flex gap-4" @if(selectedAllergy)>
+        <button class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600" (click)="editAllergy()">
+          Edit
+        </button>
+      </div>
+
+
+        <!-- Edit Form -->
+        <div *ngIf="isEditing && selectedAllergy" class="mt-4">
+          <h3 class="text-lg font-semibold mb-2">Edit Allergy</h3>
+          <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+            <label>Name:</label>
+            <input formControlName="name" class="input input-bordered mb-2 w-full"/>
+
+            <label>Description:</label>
+            <textarea formControlName="description" class="textarea textarea-bordered mb-2 w-full"></textarea>
+
+            <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
+              Save Changes
+            </button>
+            <button type="button" class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 ml-2"
+                    (click)="cancelEdit()">
+              Cancel
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>

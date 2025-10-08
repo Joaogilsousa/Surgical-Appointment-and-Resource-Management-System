@@ -1,0 +1,133 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <!-- Select Patient -->
+  <div class="mb-4">
+    <label for="medicalRecordSelect" class="block text-2xl font-bold text-center text-white mb-4">Medical Records</label>
+    <select
+      id="medicalRecordSelect"
+      class="input input-bordered w-full"
+      (change)="onRecordSelect($event)"
+    >
+      <option value="" disabled selected>Choose a patient</option>
+      <option *ngFor="let record of records" [value]="record.id">{{ record.patient }}</option>
+    </select>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isFetching" class="text-gray-500 text-center mt-4">
+    <span class="loading loading-spinner text-primary"></span> Loading...
+  </div>
+
+  <div *ngIf="selectedRecord" class="mt-5 p-6">
+    <!-- Search Bar -->
+    <div class="mb-6">
+      <label class="input input-bordered flex items-center gap-2">
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          placeholder="Search for entries..."
+          class="grow"
+        />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="h-4 w-4 opacity-70">
+          <path fill-rule="evenodd"
+                d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"
+                clip-rule="evenodd" />
+        </svg>
+      </label>
+    </div>
+
+
+    <!-- Medical Records Table -->
+    <table class="table-auto w-full text-white border-collapse">
+      <thead>
+      <tr class="border-b-2 border-white">
+        <th class="px-4 py-2 text-left">Category</th>
+        <th class="px-4 py-2 text-left">Name</th>
+        <th class="px-4 py-2 text-left">Description</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngIf="selectedRecord?.allergies?.length === 0 && selectedRecord?.conditions?.length === 0 && selectedRecord?.oldEntries?.length === 0">
+        <td colspan="3" class="px-4 py-2 text-center italic">No records found.</td>
+      </tr>
+
+      <!-- Allergies -->
+      <tr *ngFor="let allergy of filteredRecords(selectedRecord?.allergies || [], searchQuery)">
+        <td class="px-4 py-2">Allergy</td>
+        <td class="px-4 py-2 font-medium">{{ allergy.name }}</td>
+        <td class="px-4 py-2 italic">{{ allergy.description }}</td>
+      </tr>
+
+      <!-- Medical Conditions -->
+      <tr *ngFor="let condition of filteredRecords(selectedRecord?.conditions || [], searchQuery)">
+        <td class="px-4 py-2">Condition</td>
+        <td class="px-4 py-2 font-medium">{{ condition.name }}</td>
+        <td class="px-4 py-2 italic">{{ condition.description }}</td>
+      </tr>
+
+      <!-- Old Entries -->
+      <tr *ngFor="let entry of filteredRecords(selectedRecord?.oldEntries || [], searchQuery)">
+        <td class="px-4 py-2">Old Entry ({{ entry.type }})</td>
+        <td class="px-4 py-2 font-medium">{{ entry.name }}</td>
+        <td class="px-4 py-2 italic">{{ entry.description }}</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Edit Buttons -->
+  <div *ngIf="selectedRecord" class="mt-4 flex gap-4">
+    <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700" (click)="editRecord()">
+      Edit
+    </button>
+    <button *ngIf="editing" class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600" (click)="cancelEdit()">
+      Cancel
+    </button>
+  </div>
+
+  <!-- Edit Form -->
+  <div *ngIf="editing" class="mt-8">
+    <h4 class="text-lg font-semibold text-white mb-4">Edit Record</h4>
+
+    <!-- Select Allergy to Remove -->
+    <div *ngIf="(selectedRecord?.allergies || []).length > 0" class="mb-4">
+      <label for="allergySelect" class="block text-white mb-2">Remove Allergy</label>
+      <select
+        id="allergySelect"
+        class="input input-bordered w-full"
+        (change)="onAllergySelect($event)"
+      >
+        <option value="" disabled selected>Choose an allergy</option>
+        <option *ngFor="let allergy of selectedRecord?.allergies || []" [value]="allergy.name">
+          {{ allergy.name }}
+        </option>
+      </select>
+      <button
+        class="mt-2 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition"
+        (click)="removeAllergy()"
+      >
+        Remove Allergy
+      </button>
+    </div>
+
+    <!-- Select Medical Condition to Remove -->
+    <div *ngIf="(selectedRecord?.conditions || []).length > 0" class="mb-4">
+      <label for="conditionSelect" class="block text-white mb-2">Remove Medical Condition</label>
+      <select
+        id="conditionSelect"
+        class="input input-bordered w-full"
+        (change)="onConditionSelect($event)"
+      >
+        <option value="" disabled selected>Choose a condition</option>
+        <option *ngFor="let condition of selectedRecord?.conditions || []" [value]="condition.name">
+          {{ condition.name }}
+        </option>
+      </select>
+      <button
+        class="mt-2 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition"
+        (click)="removeCondition()"
+      >
+        Remove Medical Condition
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+﻿@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - Register for healthcare application
+
+autonumber
+
+actor "Patient" as User
+participant ":System" as System
+
+activate User
+
+
+    User -> System : Asks to register in the system  
+    activate System
+   
+    System --> User : Asks for email, password, name, and phone number
+    deactivate System
+
+    User -> System : Provides email, password, name, and phone number
+    activate System
+    
+    System --> User : Confirms the registration
+    deactivate System
+
+
+@enduml

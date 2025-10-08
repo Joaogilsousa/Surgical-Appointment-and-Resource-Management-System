@@ -1,0 +1,15 @@
+﻿@startuml
+
+() "Hospital API" as U
+
+
+component H [
+  <<component>>
+  <<system (c4)>>
+  **Hospital**
+]
+
+U -d- H
+
+
+@enduml

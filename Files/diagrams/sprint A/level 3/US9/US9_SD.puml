@@ -1,0 +1,111 @@
+﻿@startuml
+'autonumber
+
+participant "Routing" as Routing
+participant "PatientController" as Controller
+participant "PatientService" as Service
+participant "PatientRepository" as Repository
+participant "Patient" as Patient
+participant "UnitOfWork" as UnitOfWork
+participant "UserRepository" as UserRepository
+participant "EmailService" as EmailService
+
+activate Routing
+
+Routing -> Controller: UpdatePatient(Guid id, UpdatePatientDTO dto)
+activate Controller
+
+Controller -> Service: UpdatePatientAsync(Guid id, UpdatePatientDTO dto)
+activate Service
+
+Service -> Repository: GetByIdAsync(MedicalRecordNumber id)
+activate Repository
+
+Repository --> Service: Patient?
+deactivate Repository
+
+Service -> Patient: UpdateFullName(dto.FullName)
+activate Patient
+
+Patient --> Service:
+deactivate Patient
+
+Service -> Patient: UpdatePhone(dto.Phone)
+activate Patient
+
+Patient --> Service:
+deactivate Patient
+
+Service -> Patient: UpdateEmail(dto.Email)
+activate Patient
+
+Patient --> Service:
+deactivate Patient
+
+Service -> Patient: UpdateMedicalConditions(dto.MedicalConditions)
+activate Patient
+
+Patient --> Service:
+deactivate Patient
+
+Service -> Patient: UpdateEmergencyContact(dto.EmergencyContact)
+activate Patient
+
+Patient --> Service:
+deactivate Patient
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+UnitOfWork --> Service:
+deactivate UnitOfWork
+
+alt Email Changed
+    Service -> UserRepository: GetByEmailAsync(emailTo)
+    activate UserRepository
+
+    UserRepository --> Service: User?
+    deactivate UserRepository
+
+    Service -> UserRepository: UpdateEmail(user, dto.Email)
+    activate UserRepository
+
+    UserRepository --> Service:
+    deactivate UserRepository
+
+    Service -> UnitOfWork: CommitAsync()
+    activate UnitOfWork
+
+    UnitOfWork --> Service:
+    deactivate UnitOfWork
+
+    Service -> EmailService: SendEmailAsync(emailTo, emailtext)
+    activate EmailService
+
+    EmailService --> Service:
+    deactivate EmailService
+end
+
+opt Phone Changed
+    Service -> EmailService: SendEmailAsync(emailTo, emailtext)
+    activate EmailService
+
+    EmailService --> Service:
+    deactivate EmailService
+end
+
+OPT Emergency Contact Changed
+    Service -> EmailService: SendEmailAsync(emailTo, emailtext)
+    activate EmailService
+
+    EmailService --> Service:
+    deactivate EmailService
+end
+
+Service --> Controller: PatientDTO
+deactivate Service
+
+Controller --> Routing: PatientDTO
+deactivate Controller
+
+@enduml

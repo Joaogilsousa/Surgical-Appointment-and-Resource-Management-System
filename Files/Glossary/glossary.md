@@ -1,0 +1,24 @@
+# lapr5-2024-2025-group5
+
+# Glossário
+
+* Termos, Expressões e Siglas (TEA) estão organizados em ordem alfabética.
+
+| **_TEA_** (PT)                      | **_Descrição_** (PT)                                                                                                                                                                    |
+|:------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Autenticação IAM**                  | Mecanismo de autenticação que utiliza o sistema de Identity and Access Management (IAM), garantindo que todos os utulizadores se autentiquem de forma segura.                                                       |
+| **Disponibilidade do Staff**                  | Lista de horários em que o profissional de saúde está disponível para consultas e operações, evitando sobreposições.                                                                                  |
+| **Gestor IAM** | Utilizador com a função de Admin que gerencia o registro de outros utulizadores do sistema, como médicos, enfermeiros, técnicos e administradores.                                                                               |
+| **Histórico de Consultas**                        | Método Registro de todas as consultas anteriores e futuras de um paciente, incluindo datas, horários e médicos responsáveis.                                                                                             |
+| **Informações de Contato**     | Dados para contato com o utulizador, como email e número de telefone. Aplica-se a todos os utilizadores, incluindo pacientes e profissionais de saúde                                                                          |
+| **Número de Registro Médico**                       | Identificador único que representa cada paciente no sistema de saúde. É utilizado para garantir a singularidade dos pacientes.                                                                                        |
+| **Operação Médica**                  | Procedimento médico que é solicitado por um médico e agendado para ser realizado no futuro, envolvendo um paciente e o staff necessário conforme o tipo de operação.                                                                                |
+| **Paciente**                | Indivíduo que recebe cuidados médicos no sistema. Possui um histórico de consultas e um registro médico único para garantir a singularidade de seus dados.                                                                        |
+| **Prioridade da Operação**       | Nível de urgência atribuído a uma operação médica, que pode variar de acordo com a gravidade da condição do paciente.                                                                   |
+| **Profissional de Saúde**                | Qualquer indivíduo, como médicos, enfermeiros e técnicos, que trabalha no fornecimento de cuidados médicos e pode definir sua própria disponibilidade para consultas e operações.                                                                    |
+| **Registro de Operação**                      | Documento que contém todas as informações sobre uma operação médica solicitada, como o paciente, o tipo de operação, o prazo e o médico solicitante.                                  |
+| **Role de Utilizador**                 | Função atribuída a um utilizador de sistema. Os papéis podem incluir Admin, Médico, Enfermeiro, Técnico ou Paciente, e determinam os privilégios de acesso no sistema.                                                                    |
+| **Segurança GDPR**                | Conjunto de normas da General Data Protection Regulation (GDPR) que garante a privacidade e o controle dos dados sensíveis dos pacientes, como histórico médico, dentro do sistema de saúde.                                                                                            |
+| **Slot de Disponibilidade**                         | Intervalo de tempo que um profissional de saúde define como disponível para agendamento de consultas e operações..                                                                                              |
+| **Tipo de Operação**                        | Classificação dos diferentes tipos de operações médicas disponíveis no sistema, como apendicectomia ou cirurgia cardíaca. Cada tipo de operação define o tempo estimado e a equipe necessária.                                                                                    |
+| **Utilizador**                        | Qualquer pessoa que interage com o sistema, podendo ser um administrador, profissional de saúde (médico, enfermeiro, técnico) ou paciente, cada qual com um papel específico e permissões associadas.                                                                                            |

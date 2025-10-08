@@ -1,0 +1,28 @@
+﻿@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) -  To update an operation requisition
+
+autonumber
+
+actor "Doctor" as User
+participant ":System" as System
+
+activate User
+
+    User -> System : Asks to update an operation requisition
+    activate System
+   
+    System --> User : Asks for the operation requisition ID
+    deactivate System
+    
+    User -> System : Provides the operation requisition ID and the new information
+    activate System
+    
+    System --> User : Confirms the update
+    deactivate System
+
+
+@enduml

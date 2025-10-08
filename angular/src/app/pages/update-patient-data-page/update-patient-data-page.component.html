@@ -1,0 +1,38 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <form (ngSubmit)="updatePatientData()" [formGroup]="patientForm" class="h-[80%] my-auto card shadow-lg bg-base-200 space-y-4">
+    <div class="card-body flex flex-col justify-start">
+      <h2 class="card-title text-2xl font-semibold mb-4">Update Patient Information</h2>
+
+      <label class="flex flex-col">
+        <span>Full Name</span>
+        <input formControlName="fullName" type="text" class="input input-bordered" placeholder="Enter Full Name" required/>
+      </label>
+
+      <label class="flex flex-col">
+        <span>Phone</span>
+        <input formControlName="phone" type="tel" class="input input-bordered" placeholder="Enter Phone Number" required/>
+      </label>
+
+      <label class="flex flex-col">
+        <span>Email</span>
+        <input formControlName="email" type="email" class="input input-bordered" placeholder="Enter Email Address" required/>
+      </label>
+
+      <label class="flex flex-col">
+        <span>Medical Conditions</span>
+        <textarea formControlName="medicalConditions" class="input input-bordered" placeholder="Enter Medical Conditions" rows="3"></textarea>
+      </label>
+
+
+      <label class="flex flex-col">
+        <span>Emergency Contact</span>
+        <input formControlName="emergencyContact" type="text" class="input input-bordered" placeholder="Enter Emergency Contact" required/>
+      </label>
+
+
+      <div class="card-actions flex flex-row justify-center mt-2">
+        <button type="submit" class="btn btn-ghost rounded-md bg-green-500 text-white hover:bg-green-600">Update Patient</button>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,20 @@
+﻿@startuml
+' Define participants
+participant "Doctor" as Admin
+participant "OperationController" as Controller
+participant "OperationService" as Service
+
+' Admin initiates update operation
+Admin -> Controller: UpdateOperation(id, dto)
+activate Controller
+Controller -> Service: UpdateOperationAsync(id, dto)
+activate Service
+Service --> Controller: OperationDTO
+deactivate Service
+Controller --> Admin: OperationDTO or BadRequest
+deactivate Controller
+
+note right of Admin
+  Only users with the "DOCTOR" role can update an operation.
+end note
+@enduml

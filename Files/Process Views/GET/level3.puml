@@ -1,0 +1,30 @@
+﻿@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant User as "User"
+participant HTML as "HTML+CSS+JS"
+participant Component as "Component"
+participant Service as "Service"
+participant Axios as "Axios"
+
+activate User
+
+User -> HTML: click
+activate HTML
+HTML -> Component: onClick()
+activate Component 
+Component -> Service: search()
+activate Service
+Service -> Axios: axios.get()
+activate Axios
+Axios --> Service : Response
+deactivate Axios
+Service -> Component: DTO
+deactivate Service
+Component -> HTML: DTO
+deactivate Component
+HTML --> User: Response
+deactivate HTML
+@enduml

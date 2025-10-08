@@ -1,0 +1,33 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <form (ngSubmit)="createSpecialization()" [formGroup]="specializationForm" class="card shadow-lg bg-base-200 space-y-4">
+    <div class="card-body flex flex-col justify-start">
+      <h2 class="card-title text-2xl font-semibold mb-4">Create New Specialization</h2>
+
+      <!-- Operation Name -->
+      <label class="flex flex-col">
+        <input formControlName="specializationName" type="text" class="input input-bordered" placeholder="Enter Specialization Name" required />
+        <div *ngIf="specializationForm.get('specializationName')?.touched && getFieldError('specializationName')" class="text-error text-sm">
+          {{ getFieldError('specializationName') }}
+        </div>
+      </label>
+
+      <!-- Submit -->
+      <div class="card-actions mt-4">
+        <button type="submit" class="btn btn-primary w-full">Create Specialization</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Created Operation Types -->
+  <div class="mt-8">
+    <h2 class="text-2xl font-bold">Created Specializations</h2>
+    <ul *ngIf="specializations.length > 0; else noTypes">
+      <li *ngFor="let specialization of specializations" class="p-4 border rounded-md my-2">
+        <h3 class="font-semibold">{{ specialization.specializationName }}</h3>
+      </li>
+    </ul>
+    <ng-template #noTypes>
+      <p>No Specializations have been created yet.</p>
+    </ng-template>
+  </div>
+</div>

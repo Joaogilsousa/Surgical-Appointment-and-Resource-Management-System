@@ -1,0 +1,111 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+    <!-- Search Input -->
+    <label class="input input-bordered flex items-center gap-2" [ngClass]="isFetching ? 'disabled' : ''">
+        <span *ngIf="isFetching" class="loading loading-spinner text-primary"></span>
+        <input
+                (input)="search()"
+                [formControl]="searchTextControl"
+                type="text"
+                class="grow"
+                placeholder="Search by Name or Medical Record ID" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="h-4 w-4 opacity-70">
+            <path fill-rule="evenodd" d="M9.965 11.026a5 5 0 1 1 1.06-1.06l2.755 2.754a.75.75 0 1 1-1.06 1.06l-2.755-2.754ZM10.5 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z" clip-rule="evenodd" />
+        </svg>
+    </label>
+
+    <!-- Patient Table -->
+    <div class="mt-5 w-full h-full flex flex-row justify-center align-middle">
+        <div class="overflow-y-auto w-full">
+            <table class="table table-lg w-full" (click)="$event.stopPropagation()">
+                <thead>
+                <tr>
+                    <th>Medical Record ID</th>
+                    <th>Email</th>
+                    <th>Full Name</th>
+                    <th>Phone</th>
+                    <th>Emergency Contact</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr
+                        *ngFor="let patient of patients"
+                        (click)="selectPatient(patient); $event.stopPropagation()"
+                        [ngClass]="{'bg-blue-950': selectedPatient === patient}"
+                        class="cursor-pointer hover:bg-blue-800/70">
+                    <td>{{ patient.medicalRecordNumber }}</td>
+                    <td>{{ patient.email }}</td>
+                    <td>{{ patient.fullName }}</td>
+                    <td>{{ patient.phone }}</td>
+                    <td>{{ patient.emergencyContact }}</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <!-- Edit and Delete Buttons -->
+            <div class="mt-4 flex gap-4" *ngIf="selectedPatient && !isEditing">
+                <button
+                        class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+                        (click)="startEdit()">
+                    Edit
+                </button>
+                <button
+                        class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
+                        (click)="removeSelectedPatient()">
+                    Delete
+                </button>
+            </div>
+
+            <!-- Edit Form -->
+            <div *ngIf="isEditing" class="mt-4">
+                <h3 class="text-lg font-semibold mb-2">Edit Patient</h3>
+                <form [formGroup]="editForm" (ngSubmit)="saveEdit()">
+                    <label>Full Name:</label>
+                    <input formControlName="fullName" class="input input-bordered mb-2 w-full" />
+
+                    <label>Phone:</label>
+                    <input formControlName="phone" class="input input-bordered mb-2 w-full" />
+
+                    <label>Email:</label>
+                    <input formControlName="email" class="input input-bordered mb-2 w-full" />
+
+                    <label>Emergency Contact:</label>
+                    <input formControlName="emergencyContact" class="input input-bordered mb-2 w-full" />
+
+                    <label>Medical Conditions:</label>
+                    <div formArrayName="medicalConditions" class="flex flex-col gap-2">
+                        <div
+                                *ngFor="let condition of medicalConditionsControls; let i = index"
+                                [formGroupName]="i"
+                                class="flex items-center gap-2">
+                            <input formControlName="condition" placeholder="Condition" class="input input-bordered w-full" />
+                            <button
+                                    type="button"
+                                    (click)="removeMedicalCondition(i)"
+                                    class="px-2 bg-red-500 text-white rounded">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                    <button
+                            type="button"
+                            (click)="addMedicalCondition()"
+                            class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 mt-2">
+                        Add Medical Condition
+                    </button>
+
+                    <button
+                            type="submit"
+                            class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600 mt-2">
+                        Save Changes
+                    </button>
+                    <button
+                            type="button"
+                            class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 ml-2"
+                            (click)="cancelEdit()">
+                        Cancel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

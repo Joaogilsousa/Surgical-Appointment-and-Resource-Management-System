@@ -1,0 +1,59 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <!-- Patient Data -->
+  <div *ngIf="patient">
+    <h2 class="text-2xl font-bold mb-4">Patient Data</h2>
+    <table class="table table-lg w-full">
+      <tr>
+        <th>Full Name</th>
+        <td>{{ patient.fullName }}</td>
+      </tr>
+      <tr>
+        <th>Birth Date</th>
+        <td>{{ patient.birthDate }}</td>
+      </tr>
+      <tr>
+        <th>Gender</th>
+        <td>{{ patient.gender }}</td>
+      </tr>
+      <tr>
+        <th>Medical Record Number</th>
+        <td>{{ patient.medicalRecordNumber }}</td>
+      </tr>
+      <tr>
+        <th>Phone</th>
+        <td>{{ patient.phone }}</td>
+      </tr>
+      <tr>
+        <th>Email</th>
+        <td>{{ patient.email }}</td>
+      </tr>
+      <tr>
+        <th>Emergency Contact</th>
+        <td>{{ patient.emergencyContact }}</td>
+      </tr>
+    </table>
+
+    <!-- Medical Conditions -->
+    <div *ngIf="patient.medicalConditions.length > 0" class="mt-4">
+      <h3 class="text-lg font-semibold mb-2">Medical Conditions</h3>
+      <ul>
+        <li *ngFor="let condition of patient.medicalConditions">
+          {{ condition }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Appointment History -->
+    <div *ngIf="patient.appointmentHistory.length > 0" class="mt-4">
+      <h3 class="text-lg font-semibold mb-2">Appointment History</h3>
+      <ul>
+        <li *ngFor="let appointment of patient.appointmentHistory">
+          {{ appointment }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isFetching" class="loading loading-spinner text-primary"></div>
+</div>

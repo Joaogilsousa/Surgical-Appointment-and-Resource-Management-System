@@ -1,0 +1,91 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <!-- Filter Inputs -->
+  <div class="grid grid-cols-4 gap-4">
+    <div>
+      <label>Patient Name</label>
+      <input [formControl]="patientNameControl" type="text" class="input input-bordered" placeholder="Filter by Patient Name" />
+    </div>
+    <div>
+      <label>Operation Type</label>
+      <input [formControl]="operationTypeControl" type="text" class="input input-bordered" placeholder="Filter by Operation Type" />
+    </div>
+    <div>
+      <label>Priority</label>
+      <select [formControl]="priorityControl" class="input input-bordered">
+        <option value="">Select Priority</option>
+        <option value="ELECTIVE">Elective</option>
+        <option value="URGENT">Urgent</option>
+        <option value="EMERGENCY">Emergency</option>
+      </select>
+    </div>
+    <div>
+      <label>Operation is active</label>
+      <input [formControl]="isActiveControl" type="checkbox" checked />
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isFetching" class="text-gray-500 text-center mt-4">
+    <span class="loading loading-spinner text-primary"></span> Loading...
+  </div>
+
+  <!-- Operations Table -->
+  <div class="mt-5 w-full h-full flex flex-row justify-center align-middle">
+    <div class="overflow-y-auto w-full">
+      <table class="table table-lg w-full">
+        <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Doctor Name</th>
+          <th>Operation Type </th>
+          <th>Deadline</th>
+          <th>Priority</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let operation of operations"
+            (click)="selectOperation(operation)"
+            [ngClass]="{'bg-blue-950': selectedOperation === operation}"
+            class="cursor-pointer hover:bg-blue-800/70">
+          <td>{{ operation.patientName }}</td>
+          <td>{{ operation.doctorName }}</td>
+          <td>{{ operation.operationTypeName }}</td>
+          <td>{{ operation.deadline }}</td>
+          <td>{{ operation.priority }}</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <!-- Edit and Remove Buttons -->
+      <div class="mt-4 flex gap-4" *ngIf="selectedOperation">
+        <button class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600" (click)="removeSelectedOperation()">
+          Remove
+        </button>
+      </div>
+
+      <!-- Edit Form -->
+      <div *ngIf="isEditing" class="mt-4" (click)="$event.stopPropagation()">
+        <h3 class="text-lg font-semibold mb-2">Edit Operation</h3>
+
+        <form [formGroup]="editForm" (ngSubmit)="saveEditChanges()">
+          <label>Deadline:</label>
+          <input formControlName="deadline" type="date" class="input input-bordered mb-2 w-full" />
+
+          <label>Priority:</label>
+          <select formControlName="priority" class="input input-bordered mb-2 w-full">
+            <option value="ELECTIVE">Elective</option>
+            <option value="URGENT">Urgent</option>
+            <option value="EMERGENCY">Emergency</option>
+          </select>
+
+          <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">
+            Save Changes
+          </button>
+          <button type="button" class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 ml-2" (click)="cancelEdit()">
+            Cancel
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

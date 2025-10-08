@@ -1,0 +1,39 @@
+/*!* Center the table container *!*/
+/*.table-container {*/
+/*  display: flex;*/
+/*  justify-content: start;*/
+/*  padding: 20px;*/
+/*}*/
+
+/*!* Style the table *!*/
+/*.styled-table {*/
+/*  width: 80%;*/
+/*  border-collapse: separate;*/
+/*  border-spacing: 0 10px; !* Add spacing between rows *!*/
+/*  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);*/
+/*  background-color: #eef6fc;*/
+/*}*/
+
+/*!* Table headers *!*/
+/*.styled-table thead tr {*/
+/*  background-color: #007acc;*/
+/*  color: white;*/
+/*}*/
+
+/*.styled-table th, .styled-table td {*/
+/*  padding: 15px 25px; !* Increase horizontal padding for more space *!*/
+/*  text-align: left;*/
+/*  border-bottom: 1px solid #ddd;*/
+/*  font-size: 16px;*/
+/*  white-space: nowrap; !* Prevents line breaks in header text *!*/
+/*}*/
+
+/*!* Row hover effect *!*/
+/*.styled-table tbody tr:hover {*/
+/*  background-color: #d9eaff;*/
+/*}*/
+
+/*!* Alternate row colors *!*/
+/*.styled-table tbody tr:nth-child(even) {*/
+/*  background-color: #f1f7fd;*/
+/*}*/

@@ -1,0 +1,42 @@
+﻿@startuml
+'autonumber
+
+participant "Routing" as Routing
+participant "PatientController" as Controller
+participant "PatientService" as Service
+participant "PatientRepository" as Repository
+participant "UnitOfWork" as UnitOfWork
+
+activate Routing
+
+Routing -> Controller: DeletePatient(string email)
+activate Controller
+
+Controller -> Service: DeletePatientByEmailAsync(string email)
+activate Service
+
+Service -> Repository: GetByEmailAsync(string email)
+activate Repository
+
+Repository --> Service: Patient
+deactivate Repository
+
+Service -> Patient: ClearSensitiveInformation()
+activate Patient
+
+Patient --> Service: 
+deactivate Patient
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+UnitOfWork --> Service: void
+deactivate UnitOfWork
+
+Service --> Controller: bool (true)
+deactivate Service
+
+Controller --> Routing: Response (success)
+deactivate Controller
+
+@enduml

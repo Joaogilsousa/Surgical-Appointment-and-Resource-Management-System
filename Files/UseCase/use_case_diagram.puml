@@ -1,0 +1,76 @@
+@startuml
+
+skinparam packageStyle circle
+
+left to right direction
+
+    usecase "UC 3 - Register for the healthcare application" as UC3
+    "Patient" --> UC3
+
+     usecase "UC 4 - Update my user profile" as UC4
+    "Patient" --> UC4
+
+     usecase "UC 5 - Delete my account and all associated data" as UC5
+    "Patient" --> UC5
+
+    usecase "UC 6 - Log in to the system using my credentials" as UC6
+    "Backoffice User" --> UC6
+
+     usecase "UC 2 - Reset my password if I forget it" as UC2
+    "Backoffice User" --> UC2
+
+    usecase "UC 1 - Register new backoffice users" as UC1
+    "Admin" --> UC1
+
+    usecase "UC 16 - Request an operation" as UC16
+    "Doctor" --> UC16
+
+    usecase "UC 7 - log in to the healthcare system using my external IAM credentials" as UC7
+    "Patient" --> UC7
+
+    usecase "UC 8 - Create a new patient profile" as UC8
+    "Admin" --> UC8
+
+    usecase "UC 9 - Edit an existing patient profile" as UC9
+    "Admin" --> UC9
+
+    usecase "UC 10 - Delete a patient profile" as UC10
+    "Admin" --> UC10
+
+    usecase "UC 11 - List/search patient profiles by different attributes" as UC11
+    "Admin" --> UC11
+
+     usecase "UC 12 - Create a new staff profile" as UC12
+    "Admin" --> UC12
+
+     usecase "UC 13 - Edit a staffs profile" as UC13
+    "Admin" --> UC13
+
+    usecase "UC 14 - Deactivate a staff profile" as UC14
+    "Admin" --> UC14
+
+     usecase "UC 15 - List/search staff profiles," as UC15
+    "Admin" --> UC15
+
+    usecase "UC 17 - Update an operation requisition" as UC17
+    "Doctor" --> UC17
+
+    usecase "UC 18 - Remove an operation requisition" as UC18
+    "Doctor" --> UC18
+
+    usecase "UC 19 - list/search operation requisitions" as UC19
+    "Doctor" --> UC19
+
+    usecase "UC 20 - Add new types of operations" as UC20
+    "Admin" --> UC20
+
+    usecase "UC 21 - Edit existing operation types,," as UC21
+    "Admin" --> UC21
+
+    usecase "UC 22 - Remove obsolete or no longer performed operation types" as UC22
+    "Admin" --> UC22
+
+     usecase "UC 23 - List/search operation types" as UC23
+    "Admin" --> UC23
+    
+    @enduml

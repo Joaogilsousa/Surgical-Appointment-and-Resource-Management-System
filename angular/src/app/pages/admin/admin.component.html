@@ -1,0 +1,86 @@
+<body class="bg-blue-100 bg-cover bg-top min-h-screen flex items-center justify-center"
+      style="background-image: url('/assets/images/admin-background.jpg');">
+<div class="flex flex-col items-center gap-6 w-full max-w-4xl px-4 py-6">
+
+  <div class="bg-blue-50 rounded-lg shadow-lg p-4 w-full flex flex-col items-center">
+    <h2 class="text-md font-bold text-blue-600 mb-4">Patient Profile Management</h2>
+    <div class="flex gap-6 flex-wrap justify-center">
+      <button (click)="redirectAddPatient()" id="create-patient"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Create
+      </button>
+      <button (click)="redirectSearchPatients()" id="search-patients"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Search
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 rounded-lg shadow-lg p-4 w-full flex flex-col items-center">
+    <h2 class="text-md font-bold text-blue-600 mb-4">Staff Profile Management</h2>
+    <div class="flex gap-6 flex-wrap justify-center">
+      <button (click)="redirectAddStaff()" id="create-staff"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Create
+      </button>
+      <button (click)="redirectSearchStaff()" id="search-staff"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Search
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 rounded-lg shadow-lg p-4 w-full flex flex-col items-center">
+    <h2 class="text-md font-bold text-blue-600 mb-4">Operation Types Management</h2>
+    <div class="flex gap-6 flex-wrap justify-center">
+      <button (click)="redirectAddOperationType()" id="add-operation-type"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Add
+      </button>
+      <button (click)="redirectSearchOperationType()" id="search-operation-types"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Operation Types
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 rounded-lg shadow-lg p-4 w-full flex flex-col items-center">
+    <h2 class="text-md font-bold text-blue-600 mb-4">Allergy Management</h2>
+    <div class="flex gap-6 flex-wrap justify-center">
+      <button (click)="redirectAddAllergy()" id="add-allergy"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Add Allergy
+      </button>
+      <button (click)="redirectSearchAllergies()" id="search-allergies"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Search Allergies
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 rounded-lg shadow-lg p-4 w-full flex flex-col items-center">
+    <h2 class="text-md font-bold text-blue-600 mb-4">Medical Conditions Management</h2>
+    <div class="flex gap-6 flex-wrap justify-center">
+      <button (click)="redirectAddCondition()" id="add-condition"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Add Condition
+      </button>
+      <button (click)="redirectSearchConditions()" id="search-conditions"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Search Conditions
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 rounded-lg shadow-lg p-4 w-full flex flex-col items-center">
+    <h2 class="text-md font-bold text-blue-600 mb-4">Specialization Management</h2>
+    <div class="flex gap-6 flex-wrap justify-center">
+      <button (click)="redirectAddSpecialization()" id="add-specialization"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Add Specialization
+      </button>
+      <button (click)="redirectSearchSpecializations()" id="search-specializations" class="admin-btn bg-blue-500 text-white w-70 h-15 rounded-lg hover:bg-blue-600">Search Specializations</button>
+    </div>
+  </div>
+
+  <div class="bg-blue-50 rounded-lg shadow-lg p-4 w-full flex flex-col items-center">
+    <h2 class="text-md font-bold text-blue-600 mb-4">Room Types Management</h2>
+    <div class="flex gap-6 flex-wrap justify-center">
+      <button (click)="redirectAddRoomType()" id="add-room-type"
+              class="admin-btn bg-blue-500 text-white w-36 h-9 rounded-lg hover:bg-blue-600">Add Room Type
+      </button>
+    </div>
+    </div>
+
+</div>
+
+</body>

@@ -1,0 +1,104 @@
+﻿@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant "Routing" as Routing
+participant "PatientController" as Controller
+participant "PatientService" as Service
+participant "PatientMapper" as Mapper
+participant "PatientRepository" as Repository
+participant "UnitOfWork" as UnitOfWork
+participant "EmailService" as EmailService
+participant "UserRepository" as UserRepository
+
+activate Routing
+
+Routing -> Controller: UpdatePatientHimself(UpdatePatientDTO)
+activate Controller
+
+Controller -> Service: UpdatePatientHimself(UpdatePatientDTO, email)
+activate Service
+
+Service -> Repository: GetByEmailAsync(email)
+activate Repository
+
+Repository --> Service: Patient
+deactivate Repository
+
+Service -> Patient: UpdateFullName(fullName)
+activate Patient
+
+Patient --> Service: Patient
+deactivate Patient
+
+Service -> Patient: UpdatePhone(phone)
+activate Patient
+
+Patient --> Service: Patient
+deactivate Patient
+
+Service -> Patient: UpdateEmail(email)
+activate Patient
+
+Patient --> Service: Patient
+deactivate Patient
+
+Service -> Patient: UpdateMedicalConditions(medicalConditions)
+activate Patient
+
+Patient --> Service: Patient
+deactivate Patient
+
+Service -> Patient: UpdateEmergencyContact(emergencyContact)
+activate Patient
+
+Patient --> Service: Patient
+deactivate Patient
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+UnitOfWork --> Service:
+deactivate UnitOfWork
+
+alt Email changed
+    Service -> UserRepository: GetByEmailAsync(email)
+    activate UserRepository
+    
+    UserRepository --> Service: User
+    deactivate UserRepository
+    
+    Service -> User: UpdateEmail(email)
+    activate User
+    
+    User --> Service: User
+    deactivate User
+    
+    Service -> UnitOfWork: CommitAsync()
+    activate UnitOfWork
+    
+    UnitOfWork --> Service:
+    deactivate UnitOfWork
+    
+    Service -> EmailService: SendEmailAsync(email, "Email changed", "Your email has been changed")
+    activate EmailService
+    
+    EmailService --> Service:
+    deactivate EmailService
+        
+end
+
+Service -> Mapper: MapToPatientDTO(Patient)
+activate Mapper
+
+Mapper --> Service: PatientDTO
+deactivate Mapper
+
+Service --> Controller: PatientDTO
+deactivate Service
+
+Controller --> Routing: PatientDTO
+deactivate Controller
+
+@enduml

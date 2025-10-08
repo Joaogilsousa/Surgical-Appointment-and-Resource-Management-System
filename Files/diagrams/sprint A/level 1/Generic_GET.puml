@@ -1,0 +1,28 @@
+﻿@startuml Process View - Level 1
+
+autonumber
+skinparam packageStyle rect
+
+title Retrieve Resources
+
+participant "Hospital" as SYSTEM
+
+-> SYSTEM: GET resources/{...}
+
+activate SYSTEM
+
+alt resources retrieved
+
+  <-- SYSTEM: Response status code - 200
+
+else unauthorized
+
+  <-- SYSTEM: Response status code - 401
+
+else database unavailable
+
+  <-- SYSTEM: Response status code - 503
+
+end
+
+@enduml

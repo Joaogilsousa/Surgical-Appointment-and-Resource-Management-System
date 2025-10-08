@@ -1,0 +1,23 @@
+﻿@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - Delete my account and all associated data
+
+autonumber
+
+actor "Patient" as User
+participant ":System" as System
+
+activate User
+
+
+    User -> System : Asks to delete its account and all associated data 
+    activate System
+   
+    System --> User : Sends an email confirming the data deletion will occur in 30 days
+    deactivate System
+
+
+@enduml

@@ -1,0 +1,67 @@
+﻿@startuml
+' Define participants
+participant "Patient" as User
+participant "PatientController" as Controller
+participant "EmailService" as EmailService
+participant "PatientService" as PatientService
+participant "UserService" as UserService
+
+' User initiates delete my data request
+User -> Controller: DeleteMyData()
+activate Controller
+
+' Controller retrieves email claim
+Controller -> User: GetEmailClaim()
+User --> Controller: email
+
+alt email not found
+    Controller --> User: BadRequest("Email claim not found.")
+    deactivate Controller
+else email found
+    ' Controller sends confirmation email
+    Controller -> EmailService: SendEmailAsync(email, "Confirm Deletion", "Please confirm your account deletion by clicking the link.")
+    activate EmailService
+    EmailService --> Controller: void
+    deactivate EmailService
+
+    ' Assume confirmation is received
+    alt confirmation not received
+        Controller --> User: BadRequest("Deletion not confirmed.")
+        deactivate Controller
+    else confirmation received
+        ' Controller sends deletion notice email
+        Controller -> EmailService: SendEmailAsync(email, "Your account will be deleted in 30 days.", "Account deletion.")
+        activate EmailService
+        EmailService --> Controller: void
+        deactivate EmailService
+
+        ' Wait for 30 days
+        Controller -> Controller: Task.Delay(TimeSpan.FromDays(30))
+
+        ' Controller deletes patient and user
+        Controller -> PatientService: DeletePatientByEmailAsync(email)
+        activate PatientService
+        PatientService --> Controller: result
+        deactivate PatientService
+
+        Controller -> UserService: DeleteUserByEmailAsync(email)
+        activate UserService
+        UserService --> Controller: resultUser
+        deactivate UserService
+
+        alt deletion successful
+            ' Notify patient of deletion completion
+            Controller -> EmailService: SendEmailAsync(email, "Your account has been successfully deleted.", "Deletion Complete")
+            activate EmailService
+            EmailService --> Controller: void
+            deactivate EmailService
+
+            Controller --> User: Ok("Patient and user successfully deleted.")
+        else deletion failed
+            Controller --> User: NotFound("Patient or user not found.")
+        end
+    end
+end
+
+deactivate Controller
+@enduml

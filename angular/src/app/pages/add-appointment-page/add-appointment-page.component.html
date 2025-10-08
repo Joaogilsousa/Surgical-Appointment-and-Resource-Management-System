@@ -1,0 +1,145 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <form (ngSubmit)="registerAppointment()" [formGroup]="appointmentForm" class="card shadow-lg bg-base-200 space-y-4">
+    <div class="card-body flex flex-col justify-start">
+      <h2 class="card-title text-2xl font-semibold mb-4">Create New Appointment</h2>
+
+      <div *ngIf="successMessage" class="alert alert-success">
+        {{ successMessage }}
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-error">
+        {{ errorMessage }}
+      </div>
+      <!-- Select Operation -->
+      <!-- Select Operation -->
+      <label class="flex flex-col">
+        <span>Operation</span>
+        <select
+          formControlName="operationID"
+          class="select select-bordered"
+          required
+          data-testid="operationSelect"
+          (change)="onOperationSelected($event)"
+        >
+          <option value="" disabled selected>Select an Operation</option>
+          <option *ngFor="let operation of operations" [value]="operation.operationId">
+            {{ operation.patientName }} - {{ operation.doctorName }} - {{ operation.operationTypeName }} - {{ operation.deadline }} - {{ operation.priority }}
+          </option>
+        </select>
+        <div
+          *ngIf="appointmentForm.get('operationID')?.touched && appointmentForm.get('operationID')?.hasError('required')"
+          class="text-error text-sm"
+        >
+          Operation selection is required.
+        </div>
+      </label>
+
+
+      <!-- Start Time -->
+      <label class="flex flex-col">
+        <span>Start Time</span>
+        <input
+          formControlName="dateTime"
+          type="datetime-local"
+          class="input input-bordered"
+          required
+          data-testid="startTimeInput"
+          [disabled]="!appointmentForm.get('operationID')?.value"
+        />
+        <div
+          *ngIf="appointmentForm.get('dateTime')?.touched && appointmentForm.get('dateTime')?.hasError('required')"
+          class="text-error text-sm"
+        >
+          Start Time is required.
+        </div>
+      </label>
+
+
+      <!-- Available Slots -->
+      <div *ngIf="availableSlots && availableSlots.length > 0">
+        <h3>Available Slots</h3>
+        <p class="text-sm mb-4">Please select the start time according to the available slots below:</p>
+        <p class="text-sm mb-4">Estimated Duration: {{ estimatedDuration }}</p>
+        <ul>
+          <li *ngFor="let slot of availableSlots">
+            {{ slot.startTime | date:'short' }} - {{ slot.endTime | date:'short' }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- Select Room-->
+      <label class="flex flex-col">
+        <span>Room</span>
+        <select
+          formControlName="roomID"
+          class="select select-bordered"
+          required
+          data-testid="roomSelect"
+          (change)="onRoomSelected($event)"
+        >
+          <option value="" disabled selected>Select a Room</option>
+          <option *ngFor="let room of rooms" [value]="room.id">
+            Room {{ room.id }}
+          </option>
+        </select>
+        <div
+          *ngIf="appointmentForm.get('roomID')?.touched && appointmentForm.get('roomID')?.hasError('required')"
+          class="text-error text-sm"
+        >
+          Room selection is required.
+        </div>
+      </label>
+
+
+      <!-- Operating Team -->
+      <label class="flex flex-col">
+        <span>Operating Team</span>
+
+        <!-- Required Staff -->
+        <div *ngIf="requiredStaffSpecializations.length > 0" class="mb-4">
+          <p class="text-sm text-gray-500">Required Staff Roles:</p>
+          <ul class="list-disc list-inside">
+            <li *ngFor="let specialization of requiredStaffSpecializations">
+              {{ specialization.staffRole }} ({{ specialization.staffSpecialization }})
+            </li>
+          </ul>
+        </div>
+
+        <!-- Available Staff -->
+        <div *ngIf="staffOptions && staffOptions.length > 0">
+          <p class="text-sm text-gray-500 mb-2">Available Staff:</p>
+          <div *ngFor="let staff of staffOptions" class="form-control">
+            <label class="label cursor-pointer">
+              <span class="label-text">{{ staff.fullName }} ({{ staff.specialization }})</span>
+              <input
+                type="checkbox"
+                [value]="staff.email"
+                (change)="onStaffSelected($event)"
+                class="checkbox"
+                [disabled]="!staffOptions || staffOptions.length === 0"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div *ngIf="isStaffInvalid" class="text-error text-sm">
+          At least one staff member must be selected.
+        </div>
+      </label>
+
+
+
+      <!-- Submit Button -->
+      <div class="card-actions mt-4">
+        <button
+          type="submit"
+          class="btn btn-primary w-full"
+          [disabled]="appointmentForm.invalid"
+          data-testid="submitButton"
+        >
+          Create Appointment
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,54 @@
+﻿@startuml
+'autonumber
+
+participant "Routing" as Routing
+participant "OperationController" as Controller
+participant "OperationService" as Service
+participant "OperationRepository" as Repository
+participant "OperationMapper" as Mapper
+
+activate Routing
+
+Routing -> Controller: SearchOperations(string? patientName, string? operationType, Priority priority, bool? isActive)
+activate Controller
+
+Controller -> Service: SearchOperations(string? patientName, string? operationType, Priority priority, bool? isActive)
+activate Service
+
+Service -> Repository: GetAll()
+activate Repository
+
+Repository --> Service: IQueryable<Operation>
+deactivate Repository
+
+Service -> Repository: FilterByPatientName(string patientName)
+activate Repository
+
+Repository --> Service: IQueryable<Operation>
+deactivate Repository
+
+Service -> Repository: FilterByOperationType(string operationType)
+activate Repository
+
+Repository --> Service: IQueryable<Operation>
+deactivate Repository
+
+Service -> Repository: FilterByPriority(Priority priority)
+activate Repository
+
+Repository --> Service: IQueryable<Operation>
+deactivate Repository
+
+Service -> Mapper: ToDto(Operation)
+activate Mapper
+
+Mapper --> Service: List<OperationDTO>
+deactivate Mapper
+
+Service --> Controller: List<OperationDTO>
+deactivate Service
+
+Controller --> Routing: List<OperationDTO>
+deactivate Controller
+
+@enduml

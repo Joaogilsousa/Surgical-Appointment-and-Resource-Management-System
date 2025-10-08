@@ -1,0 +1,14 @@
+﻿@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+@startuml
+'https://plantuml.com/sequence-diagram
+activate User
+User -> Frontend: DELETE Request
+activate Frontend
+Frontend --> User: Response
+deactivate Frontend
+deactivate User
+@enduml

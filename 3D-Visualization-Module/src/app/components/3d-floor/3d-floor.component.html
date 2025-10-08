@@ -1,0 +1,36 @@
+<div class="floor-container">
+  <div #canvasContainer class="canvas-container"></div>
+  <input
+    type="range"
+    id="lightIntensity"
+    min="0"
+    max="2"
+    step="0.1"
+    value="0.8"
+    style="position: fixed; top: 10px; left: 10px;"
+  />
+  <label for="lightIntensity" style="position: fixed; top: 50px; left: 10px;">Light Intensity</label>
+
+  <!-- Alterado para *ngIf="overlayVisible" -->
+  <div *ngIf="overlayVisible" class="room-overlay">
+
+    <button (click)="toggleOverlay()">Close</button>
+    <h2>Room Details</h2>
+    <p><strong>ID:</strong> {{ selectedRoom?.id }}</p>
+    <p><strong>Status:</strong> {{ selectedRoom?.currentStatus }}</p>
+    <p><strong>Capacity:</strong> {{ selectedRoom?.capacity }}</p>
+    <p><strong>Dimension:</strong> {{ selectedRoom?.dimensions }}</p>
+    <h3>Event Slots</h3>
+    <ul>
+      <li *ngFor="let slot of selectedRoom?.eventSlots">
+        {{ datePipe.transform(slot.startTime, 'short') }} - {{ datePipe.transform(slot.endTime, 'short') }}
+      </li>
+    </ul>
+    <h3>Maintenance Slots</h3>
+    <ul>
+      <li *ngFor="let slot of selectedRoom?.maintenanceSlots">
+        {{ datePipe.transform(slot.startTime, 'short') }} - {{ datePipe.transform(slot.endTime, 'short') }}
+      </li>
+    </ul>
+  </div>
+  </div>

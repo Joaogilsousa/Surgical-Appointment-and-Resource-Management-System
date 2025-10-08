@@ -1,0 +1,110 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>lapr5_2024_25_g5</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire" Version="1.8.15" />
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.15" />
+    <PackageReference Include="Hangfire.MemoryStorage" Version="1.8.1.1" />
+    <PackageReference Include="Hangfire.MySqlStorage" Version="2.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="8.0.10" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.10">
+      
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.1.2" />
+    <PackageReference Include="Microsoft.TestPlatform" Version="17.11.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.2" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Files\diagrams\sprint A\level 2\" />
+    <Folder Include="Files\Implementation Views\Sprint A\" />
+    <Folder Include="Files\LogicalViews\Sprint A\" />
+    <Folder Include="Files\Mappings\Implementation-Logical\" />
+    <Folder Include="obj\Debug\net8.0\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Moq" Version="4.16.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="three.js-master\docs\list.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\editor\.eslintrc.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\editor\examples\arkanoid.app.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\editor\examples\camera.app.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\editor\examples\particles.app.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\editor\examples\pong.app.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\editor\examples\shaders.app.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\editor\manifest.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\droid\droid_sans_bold.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\droid\droid_sans_mono_regular.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\droid\droid_sans_regular.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\droid\droid_serif_bold.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\droid\droid_serif_regular.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\gentilis_bold.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\gentilis_regular.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\helvetiker_bold.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\helvetiker_regular.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\optimer_bold.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\examples\fonts\optimer_regular.typeface.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\floorLayout.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\manual\examples\resources\data\world\country-info.json" />
+    <_ContentIncludedByDefault Remove="three.js-master\manual\list.json" />
+    <_ContentIncludedByDefault Remove="my--app\angular.json" />
+    <_ContentIncludedByDefault Remove="my--app\package.json" />
+    <_ContentIncludedByDefault Remove="my--app\tsconfig.app.json" />
+    <_ContentIncludedByDefault Remove="my--app\tsconfig.json" />
+    <_ContentIncludedByDefault Remove="my--app\tsconfig.spec.json" />
+    <_ContentIncludedByDefault Remove="my-ap\angular.json" />
+    <_ContentIncludedByDefault Remove="my-ap\package.json" />
+    <_ContentIncludedByDefault Remove="my-ap\tsconfig.app.json" />
+    <_ContentIncludedByDefault Remove="my-ap\tsconfig.json" />
+    <_ContentIncludedByDefault Remove="my-ap\tsconfig.spec.json" />
+    <_ContentIncludedByDefault Remove="angular\hospital-floor-3dd\angular.json" />
+    <_ContentIncludedByDefault Remove="angular\hospital-floor-3dd\dist\hospital-floor-3d\browser\assets\layout.json" />
+    <_ContentIncludedByDefault Remove="angular\hospital-floor-3dd\dist\hospital-floor-3d\prerendered-routes.json" />
+    <_ContentIncludedByDefault Remove="angular\hospital-floor-3dd\src\assets\layout.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="my--app\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Remove="my--app\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="my--app\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="my--app\**" />
+  </ItemGroup>
+
+</Project>

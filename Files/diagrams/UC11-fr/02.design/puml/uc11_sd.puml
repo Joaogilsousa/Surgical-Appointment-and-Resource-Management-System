@@ -1,0 +1,52 @@
+﻿@startuml
+' Define participants
+participant "AdminUser" as Admin
+participant "PatientController" as Controller
+participant "PatientService" as Service
+
+' Admin initiates search by name
+Admin -> Controller: SearchByName(name)
+activate Controller
+Controller -> Service: SearchByNameAsync(name)
+activate Service
+Service --> Controller: List<PatientDTO>
+deactivate Service
+Controller --> Admin: List<PatientDTO>
+deactivate Controller
+
+' Admin initiates search by medical record number
+Admin -> Controller: SearchByMedicalRecordNumber(medicalRecordNumber)
+activate Controller
+Controller -> Service: GetPatientByMedicalRecordNumberAsync(medicalRecordNumber)
+activate Service
+Service --> Controller: PatientDTO
+deactivate Service
+Controller --> Admin: PatientDTO
+deactivate Controller
+
+' Admin initiates search by birth date
+Admin -> Controller: SearchByBirthDate(birthDate)
+activate Controller
+Controller -> Service: SearchByBirthDateAsync(birthDate)
+activate Service
+Service --> Controller: List<PatientDTO>
+deactivate Service
+Controller --> Admin: List<PatientDTO>
+deactivate Controller
+
+' User initiates search by email
+Admin -> Controller: GetPatientByEmailAsync(email)
+activate Controller
+Controller -> Service: GetPatientByEmailAsync(email)
+activate Service
+Service --> Controller: PatientDTO
+deactivate Service
+Controller --> Admin: PatientDTO or NotFound
+deactivate Controller
+
+note right of Admin
+  Only users with the "ADMIN" role can perform searches by name, medical record number, or birth date.
+end note
+
+
+@enduml

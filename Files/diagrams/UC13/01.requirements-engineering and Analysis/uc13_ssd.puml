@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) - Register staff member
+
+autonumber
+
+actor "Admin" as User
+participant ":System" as System
+
+activate User
+      
+    User -> System : Asks to create staff member 
+    activate System
+
+    System --> User : Requests data for staff member 
+    deactivate System
+
+    User -> System: Types requested data
+    activate System
+
+    System --> User: Display operation sucess
+    deactivate System
+
+
+@enduml

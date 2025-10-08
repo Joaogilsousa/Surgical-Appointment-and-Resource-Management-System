@@ -1,0 +1,109 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <form (ngSubmit)="createOperationType()" [formGroup]="operationTypeForm" class="card shadow-lg bg-base-200 space-y-4">
+    <div class="card-body flex flex-col justify-start">
+      <h2 class="card-title text-2xl font-semibold mb-4">Create New Operation Type</h2>
+
+      <!-- Operation Name -->
+      <label class="flex flex-col">
+        <span>Operation Name</span>
+        <input formControlName="operationName" type="text" class="input input-bordered" placeholder="Enter Operation Name" required />
+        <div *ngIf="operationTypeForm.get('operationName')?.touched && getFieldError('operationName')" class="text-error text-sm">
+          {{ getFieldError('operationName') }}
+        </div>
+      </label>
+
+      <!-- Estimated Duration -->
+      <label class="flex flex-col">
+        <span>Estimated Duration (hh:mm:ss)</span>
+        <input
+          formControlName="estimatedDuration"
+          type="text"
+          class="input input-bordered"
+          placeholder="hh:mm:ss"
+          mask="00:00:00"
+          required
+        />
+        <div *ngIf="operationTypeForm.get('estimatedDuration')?.touched && getFieldError('estimatedDuration')" class="text-error text-sm">
+          {{ getFieldError('estimatedDuration') }}
+        </div>
+      </label>
+
+      <!-- Add Staff Section -->
+      <div formArrayName="requiredStaff" class="space-y-4">
+        <span class="text-lg font-medium">Required Staff</span>
+
+        <!-- Iteração para exibir cada staff adicionado -->
+        <div *ngFor="let staff of requiredStaff.controls; let i = index" [formGroupName]="i"
+             class="flex flex-col bg-base-100 p-4 rounded-lg shadow-md border space-y-4">
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Staff Role -->
+            <label class="flex flex-col">
+              <span>Staff Role</span>
+              <select formControlName="staffRole" class="select select-bordered" required>
+                <option value="" disabled selected>Select Staff Role</option>
+                <option value="Nurse">Nurse</option>
+                <option value="Doctor">Doctor</option>
+                <option value="Technician">Technician</option>
+              </select>
+              <div *ngIf="staff.get('staffRole')?.touched && staff.get('staffRole')?.hasError('required')" class="text-error text-sm">
+                Staff role is required.
+              </div>
+            </label>
+
+            <!-- Staff Specialization -->
+            <label class="flex flex-col">
+              <span>Staff Specialization</span>
+              <select formControlName="staffSpecialization" class="select select-bordered" required>
+                <option value="" disabled selected>Select Staff Specialization</option>
+                <option *ngFor="let specialization of specializations" [value]="specialization">
+                  {{ specialization }}
+                </option>
+              </select>
+              <div *ngIf="staff.get('staffSpecialization')?.touched && staff.get('staffSpecialization')?.hasError('required')" class="text-error text-sm">
+                Staff specialization is required.
+              </div>
+            </label>
+          </div>
+
+          <button type="button" (click)="removeStaff(i)" class="btn btn-error btn-xs self-end mt-2 text-lg flex justify-center items-center">Remove Staff</button>
+        </div>
+
+        <!-- Erro geral para staff -->
+        <div *ngIf="getStaffArrayError()" class="text-error text-sm">
+          {{ getStaffArrayError() }}
+        </div>
+
+        <!-- Botão para adicionar novo membro -->
+        <button type="button" (click)="addStaff()" class="btn btn-outline btn-sm mt-4 flex items-center gap-2">
+          Add Staff
+        </button>
+      </div>
+
+      <!-- Submit -->
+      <div class="card-actions mt-4">
+        <button type="submit" class="btn btn-primary w-full">Create Operation Type</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Created Operation Types -->
+  <div class="mt-8">
+    <h2 class="text-2xl font-bold">Created Operation Types</h2>
+    <ul *ngIf="createdOperationTypes.length > 0; else noTypes">
+      <li *ngFor="let operationType of createdOperationTypes" class="p-4 border rounded-md my-2">
+        <h3 class="font-semibold">{{ operationType.operationName }}</h3>
+        <p>Duration: {{ operationType.estimatedDuration }} </p>
+        <h4 class="font-medium">Required Staff:</h4>
+        <ul>
+          <li *ngFor="let staff of operationType.requiredStaff">
+            {{ staff.staffRole }} - {{ staff.staffSpecialization }}
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <ng-template #noTypes>
+      <p>No Operation Types have been created yet.</p>
+    </ng-template>
+  </div>
+</div>

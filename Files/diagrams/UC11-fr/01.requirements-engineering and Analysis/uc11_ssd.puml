@@ -1,0 +1,28 @@
+﻿@startuml
+skinparam monochrome true
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title System Sequence Diagram (SSD) -  To search patients by a certain attribute
+
+autonumber
+
+actor "Admin" as User
+participant ":System" as System
+
+activate User
+
+    User -> System : Asks to search patients by a certain atrribute
+    activate System
+   
+    System --> User : Asks attrubite to search by
+    deactivate System
+    
+    User -> System : Provides attribute to search by
+    activate System
+    
+    System --> User : Returns patient(s) with the attribute
+    deactivate System
+
+
+@enduml

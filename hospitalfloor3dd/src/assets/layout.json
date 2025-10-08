@@ -1,0 +1,94 @@
+{
+  "rooms": [
+    {
+      "id": 1,
+      "name": "Sala Cirúrgica 1",
+      "isOccupied": true,
+      "dimensions": {
+        "width": 12,
+        "height": 10
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },{
+      "id": 2,
+      "name": "Sala Cirúrgica 2",
+      "isOccupied": false,
+      "dimensions": {
+        "width": 12,
+        "height": 10
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 3,
+      "name": "Sala Cirúrgica 3",
+      "isOccupied": false,
+      "dimensions": {
+        "width": 12,
+        "height": 10
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 4,
+      "name": "Sala Cirúrgica 4",
+      "isOccupied": false,
+      "dimensions": {
+        "width": 12,
+        "height": 10
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 5,
+      "name": "Sala Cirúrgica 5",
+      "isOccupied": false,
+      "dimensions": {
+        "width": 12,
+        "height": 10
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 6,
+      "name": "Sala Cirúrgica 6",
+      "isOccupied": true,
+      "dimensions": {
+        "width": 12,
+        "height": 10
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 7,
+      "name": "Sala Cirúrgica 7",
+      "isOccupied": true,
+      "dimensions": {
+        "width": 12,
+        "height": 10
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ]
+}

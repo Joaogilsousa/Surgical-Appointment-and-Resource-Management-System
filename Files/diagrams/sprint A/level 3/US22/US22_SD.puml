@@ -1,0 +1,48 @@
+﻿@startuml
+'autonumber
+
+participant "Routing" as Routing
+participant "OperationTypeController" as Controller
+participant "OperationTypeService" as Service
+participant "OperationTypeRepository" as Repository
+participant "OperationType" as OperationType
+participant "UnitOfWork" as UnitOfWork
+
+activate Routing
+
+Routing -> Controller: DeactivateOperationType(string id)
+activate Controller
+
+Controller -> Service: MarkOperationTypeAsInactive(string id)
+activate Service
+
+Service -> Repository: GetByIdAsync(OperationTypeID)
+activate Repository
+
+Repository --> Service: OperationType?
+deactivate Repository
+
+Service -> OperationType: MarkAsInactive()
+activate OperationType
+
+deactivate OperationType
+
+Service -> Repository: Update(OperationType)
+activate Repository
+
+Repository --> Service:
+deactivate Repository
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+UnitOfWork --> Service:
+deactivate UnitOfWork
+
+Service --> Controller: bool
+deactivate Service
+
+Controller --> Routing: bool
+deactivate Controller
+
+@enduml

@@ -1,0 +1,66 @@
+<div class="mt-5 w-[80%] h-full mx-auto">
+  <form (ngSubmit)="registerStaff()" [formGroup]="staffForm" class="h-[80%] my-auto card shadow-lg bg-base-200 space-y-4">
+    <div class="card-body flex flex-col justify-start">
+      <h2 class="card-title text-2xl font-semibold mb-4">Register New Staff Member</h2>
+
+      <!-- Full Name Input -->
+      <label class="flex flex-col">
+        <span>Full Name</span>
+        <input formControlName="fullName" type="text" class="input input-bordered" placeholder="Enter Full Name" required />
+      </label>
+
+      <!-- Select de Especialização -->
+      <label class="flex flex-col">
+        <span>Specialization</span>
+        <select formControlName="specialization" class="select select-bordered" required>
+          <option value="" disabled>Select Specialization</option>
+          <option *ngFor="let specialization of specializations" [value]="specialization">{{ specialization }}</option>
+        </select>
+      </label>
+
+      <!-- Email Input -->
+      <label class="flex flex-col">
+        <span>Email</span>
+        <input formControlName="email" type="email" class="input input-bordered" placeholder="Enter Email" required />
+      </label>
+
+      <!-- Phone Input -->
+      <label class="flex flex-col">
+        <span>Phone</span>
+        <input formControlName="phone" type="text" class="input input-bordered" placeholder="Enter Phone Number" required />
+      </label>
+
+      <!-- Availability Slots Section -->
+      <div formArrayName="availabilitySlots" class="space-y-4">
+        <span class="text-lg font-medium">Availability Slots</span>
+
+        <div *ngFor="let slot of availabilitySlots.controls; let i = index" [formGroupName]="i" class="flex flex-col space-y-2 bg-gray-100 p-4 rounded-md">
+          <label class="flex flex-col">
+            <span>Start Time</span>
+            <input formControlName="startTime" type="datetime-local" class="input input-bordered" required />
+          </label>
+
+          <label class="flex flex-col">
+            <span>End Time</span>
+            <input formControlName="endTime" type="datetime-local" class="input input-bordered" required />
+          </label>
+
+          <button type="button" (click)="removeAvailabilitySlot(i)" class="btn btn-error btn-sm mt-2">
+            Remove Slot
+          </button>
+        </div>
+
+        <button type="button" (click)="addAvailabilitySlot()" class="btn btn-outline btn-sm mt-4">
+          Add Availability Slot
+        </button>
+      </div>
+
+      <!-- Register Button -->
+      <div class="card-actions flex flex-row justify-center mt-2">
+        <button type="submit" class="btn btn-ghost rounded-md bg-blue-500 text-white hover:bg-blue-600">
+          Register Staff
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

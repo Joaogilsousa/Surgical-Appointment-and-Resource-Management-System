@@ -1,0 +1,65 @@
+﻿@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant "Routing" as Routing
+participant "OperationTypeController" as Controller
+participant "OperationTypeService" as Service
+participant "OperationTypeMapper" as Mapper
+participant "OperationTypeRepository" as Repository
+participant "UnitOfWork" as UnitOfWork
+
+
+activate Routing
+
+Routing -> Controller: UpdatePatientHimself(updateOperationTypeDTO, id)
+activate Controller
+
+Controller -> Service: UpdatePatientHimself(updateOperationTypeDTO, id)
+activate Service
+
+Service -> Repository: GetByIdAsync(id)
+activate Repository
+
+Repository --> Service: OperationType
+deactivate Repository
+
+Service -> OperationType: UpdateOperationName(name)
+activate OperationType
+
+OperationType --> Service: OperationType
+deactivate OperationType
+
+Service -> OperationType: UpdateEstimatedDuration(duration)
+activate OperationType
+
+OperationType --> Service: OperationType
+deactivate OperationType
+
+Service -> OperationType: UpdateStaff(staff)
+activate OperationType
+
+OperationType --> Service: OperationType
+deactivate OperationType
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+UnitOfWork --> Service:
+deactivate UnitOfWork
+
+Service -> Mapper:ToDto(OperationType)
+activate Mapper
+
+Mapper --> Service: OperationTypeDTO
+deactivate Mapper
+
+Service --> Controller: OperationTypeDTO
+deactivate Service
+
+Controller --> Routing: OperationTypeDTO
+deactivate Controller
+
+
+@enduml

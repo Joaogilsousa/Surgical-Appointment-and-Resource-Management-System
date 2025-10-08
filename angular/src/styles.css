@@ -1,0 +1,72 @@
+/*!* Add application styles & imports to this file! *!*/
+/*!* Basic reset *!*/
+/** {*/
+/*  margin: 0;*/
+/*  padding: 0;*/
+/*  box-sizing: border-box;*/
+/*}*/
+
+/*!* Body style *!*/
+/*body {*/
+/*  font-family: Arial, sans-serif;*/
+/*  display: flex;*/
+/*  align-items: center;*/
+/*  justify-content: center;*/
+/*  height: 100vh;*/
+/*  background-color: #f4f8fb;*/
+/*  color: #333;*/
+/*  overflow: hidden;*/
+/*}*/
+
+/*!* Container for the layout *!*/
+/*.container {*/
+/*  width: 90%;*/
+/*  max-width: 1200px;*/
+/*  text-align: center;*/
+/*  position: relative;*/
+/*}*/
+
+/*!* Header styling *!*/
+/*header {*/
+/*  display: flex;*/
+/*  justify-content: space-between;*/
+/*  align-items: center;*/
+/*  padding: 20px;*/
+/*}*/
+
+/*.logo {*/
+/*  margin-top: 30px;*/
+/*  width: 50px; !* Adjust size as needed *!*/
+/*  height: auto;*/
+/*}*/
+
+/*.login-btn {*/
+/*  padding: 10px 20px;*/
+/*  background-color: #4a90e2;*/
+/*  color: white;*/
+/*  border: none;*/
+/*  border-radius: 5px;*/
+/*  cursor: pointer;*/
+/*  transition: background-color 0.3s;*/
+/*}*/
+
+/*.login-btn:hover {*/
+/*  background-color: #357abd; !* Darker blue on hover *!*/
+/*}*/
+
+/*!* Central image background *!*/
+/*.background {*/
+/*  margin-top: 10px;*/
+/*  height: 650px;*/
+/*  width: 472px;*/
+/*  background-image: url('assets/images/background.jpg'); !* Replace with your image path *!*/
+/*  background-size: cover;*/
+/*  background-position: center;*/
+/*  opacity: 1; !* Elusive, subtle effect *!*/
+/*  border-radius: 10px;*/
+/*}*/
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

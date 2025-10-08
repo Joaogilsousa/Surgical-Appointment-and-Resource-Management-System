@@ -1,0 +1,38 @@
+﻿<body class="bg-blue-100 bg-cover bg-top min-h-screen flex items-center justify-center" style="background-image: url('assets/images/background.jpg');">
+<!-- Main Container -->
+<div class="flex flex-col items-center gap-8 w-full max-w-4xl px-4 py-8 bg-white bg-opacity-90 rounded-lg shadow-lg">
+
+  <!-- Profile Management Section -->
+  <div class="bg-blue-50 rounded-lg shadow-lg p-6 w-full flex flex-col items-center">
+    <h2 class="text-lg font-bold text-blue-600 mb-6">Patient</h2>
+
+    <!-- Button Group -->
+    <div class="flex gap-4 flex-wrap justify-center">
+      <button id="create-patient" (click)="redirectGetPersonalData()" class="admin-btn bg-blue-500 text-white w-40 h-10 rounded-lg hover:bg-blue-600 shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+        Get Personal Data
+      </button>
+
+      <button id="update-patient" (click)="redirectUpdatePatient()" class="admin-btn bg-blue-500 text-white w-40 h-10 rounded-lg hover:bg-blue-600 shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+        Update Personal Data
+      </button>
+
+      <button id="delete-patient" (click)="redirectDeleteMyData()" class="admin-btn bg-blue-500 text-white w-40 h-10 rounded-lg hover:bg-blue-600 shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+        Delete My Data
+      </button>
+
+      <button id="get-medical-record" (click)="getMedicalRecord()" class="admin-btn bg-blue-500 text-white w-40 h-10 rounded-lg hover:bg-blue-600 shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+        Get Medical Record
+      </button>
+
+      <button id="privacy-policy" (click)="redirectPrivacyPolicy()" class="admin-btn bg-blue-500 text-white w-40 h-10 rounded-lg hover:bg-blue-600 shadow-md transition duration-300 ease-in-out transform hover:scale-105">
+        Privacy Policy
+      </button>
+    </div>
+    <!-- End Button Group -->
+
+  </div>
+  <!-- End Profile Management Section -->
+
+</div>
+<!-- End Main Container -->
+</body>

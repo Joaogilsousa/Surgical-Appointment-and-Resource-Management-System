@@ -1,0 +1,113 @@
+﻿@startuml
+'autonumber
+
+participant "Routing" as Routing
+participant "UserController" as Controller
+participant "UserService" as Service
+participant "UserRepository" as UserRepository
+participant "StaffRepository" as StaffRepository
+participant "UnitOfWork" as UnitOfWork
+participant "EmailService" as EmailService
+participant "UserMapper" as Mapper
+
+activate Routing
+
+Routing -> Controller: RegisterBackOfficeUser(CreateUserDTO dto)
+activate Controller
+
+Controller -> Service: RegisterBackOfficeUser(dto)
+activate Service
+
+Service -> UserRepository: GetByEmailAsync(dto.Email)
+activate UserRepository
+
+UserRepository --> Service: User?
+deactivate UserRepository
+
+    alt Role is not Admin
+        Service -> StaffRepository: SearchByEmailAsync(dto.Email)
+        activate StaffRepository
+
+        StaffRepository --> Service: Staff?
+        deactivate StaffRepository
+
+        alt Staff Found
+            Service -> Mapper: toEntity(dto)
+            activate Mapper
+
+            Mapper --> Service: User
+            deactivate Mapper
+
+            Service -> UserRepository: AddAsync(User)
+            activate UserRepository
+
+            UserRepository --> Service:
+            deactivate UserRepository
+
+            Service -> UnitOfWork: CommitAsync()
+            activate UnitOfWork
+
+            UnitOfWork --> Service:
+            deactivate UnitOfWork
+
+            Service -> Mapper: ToDto(User)
+            activate Mapper
+
+            Mapper --> Service: UserDTO
+            deactivate Mapper
+
+            Service -> EmailService: SendEmailAsync(dto.Email, "text", "notification")
+            activate EmailService
+
+            EmailService --> Service:
+            deactivate EmailService
+
+            Service --> Controller: UserDTO
+            deactivate Service
+
+            Controller --> Routing: UserDTO
+            deactivate Controller
+        end
+    else Role is Admin
+    
+    
+        Service -> Mapper: toEntity(dto)
+        activate Service
+        activate Mapper
+
+        Mapper --> Service: User
+        deactivate Mapper
+
+        Service -> UserRepository: AddAsync(User)
+        activate UserRepository
+
+        UserRepository --> Service:
+        deactivate UserRepository
+
+        Service -> UnitOfWork: CommitAsync()
+        activate UnitOfWork
+
+        UnitOfWork --> Service:
+        deactivate UnitOfWork
+
+        Service -> Mapper: ToDto(User)
+        activate Mapper
+
+        Mapper --> Service: UserDTO
+        deactivate Mapper
+
+        Service -> EmailService: SendEmailAsync(dto.Email, "text", "notification")
+        activate EmailService
+
+        EmailService --> Service:
+        deactivate EmailService
+
+        Service --> Controller: UserDTO
+        deactivate Service
+
+        Controller --> Routing: UserDTO
+        deactivate Controller
+    end
+
+
+@enduml

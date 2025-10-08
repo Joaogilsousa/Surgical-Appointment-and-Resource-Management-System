@@ -1,0 +1,40 @@
+﻿@startuml Process View - Level 1
+
+autonumber
+skinparam packageStyle rect
+
+title Create Resource
+
+participant "Hospital" as SYSTEM
+
+-> SYSTEM: POST resources/{...}
+
+activate SYSTEM
+
+alt resource Created
+
+  <-- SYSTEM: Response status code - 201
+
+else invalid input
+
+  <-- SYSTEM: Response status code - 400
+
+else unauthorized
+
+  <-- SYSTEM: Response status code - 401
+
+else necessary resource not found
+
+  <-- SYSTEM: Response status code - 404
+
+else resource already exists
+
+  <-- SYSTEM: Response status code - 409
+
+else database unavailable
+
+  <-- SYSTEM: Response status code - 503
+
+end
+
+@enduml

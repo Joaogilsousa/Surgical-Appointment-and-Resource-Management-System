@@ -1,0 +1,52 @@
+﻿@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant "Routing" as Routing
+participant "OperationController" as Controller
+participant "OperationService" as Service
+participant "OperationMapper" as Mapper
+participant "OperationRepository" as Repository
+participant "UnitOfWork" as UnitOfWork
+
+
+activate Routing
+
+Routing -> Controller: RegisterOperation(CreateOperationDTO)
+activate Controller
+
+Controller -> Service: RegisterOperation(CreateOperationDTO)
+activate Service
+
+Service -> Mapper: ToEntity(CreateOperationDTO)
+activate Mapper
+
+Mapper --> Service: Operation
+deactivate Mapper
+
+Service -> Repository: AddAsync(Operation)
+activate Repository
+
+Repository --> Service: Operation
+deactivate Repository
+
+Service -> Mapper: ToDTO(Operation)
+activate Mapper
+
+Mapper --> Service: OperationDTO
+deactivate Mapper
+
+Service -> UnitOfWork: CommitAsync()
+activate UnitOfWork
+
+UnitOfWork --> Service:
+deactivate UnitOfWork
+
+Service --> Controller: OperationPDTO
+deactivate Service
+
+Controller --> Routing: OperationDTO
+deactivate Controller
+
+@enduml

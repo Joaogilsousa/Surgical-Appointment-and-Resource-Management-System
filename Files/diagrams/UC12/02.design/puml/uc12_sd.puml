@@ -1,0 +1,105 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+autonumber
+
+participant "Routing" as Routing
+participant "StaffController" as Controller
+participant "StaffService" as Service
+participant "StaffMapper" as Mapper
+participant "StaffRepository" as Repository
+
+
+activate Routing
+
+opt
+
+Routing -> Controller: SearchByName(string email)
+activate Controller
+
+Controller -> Service : SearchByNameAsync(name)
+activate Service
+
+Service -> Repository: SearchByNameAsync(name)
+activate Repository
+
+Repository --> Service: StaffList
+deactivate Repository
+
+Service -> Mapper: ToDTO(name)
+activate Mapper
+
+Mapper --> Service: StaffList
+deactivate Mapper
+
+Service --> Controller: StaffDTO
+
+Controller --> Routing: StaffDTO
+deactivate Service
+
+
+end
+
+opt
+
+Routing -> Controller: SearchByEmail(string email)
+
+
+Controller -> Service : SearchByEmailAsync(email)
+activate Service
+
+Service -> Repository: SearchByEmailAsync(email)
+activate Repository
+
+Repository --> Service: StaffList
+deactivate Repository
+
+Service -> Mapper: ToDTO(email)
+activate Mapper
+
+Mapper --> Service: StaffList
+deactivate Mapper
+
+Service --> Controller: StaffDTO
+
+Controller --> Routing: StaffDTO
+deactivate Service
+
+
+end
+
+
+opt
+
+Routing -> Controller: SearchBySpecialization(string specialization)
+
+Controller -> Service : SearchByNameAsync(specialization)
+activate Service
+
+Service -> Repository: SearchByNameAsync(specialization))
+activate Repository
+
+Repository --> Service: StaffList
+deactivate Repository
+
+Service -> Mapper: ToDTO(specialization))
+activate Mapper
+
+Mapper --> Service: StaffList
+deactivate Mapper
+
+Service --> Controller: StaffDTO
+
+Controller --> Routing: StaffDTO
+deactivate Service
+
+
+end
+
+
+
+
+
+
+
+@enduml
